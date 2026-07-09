@@ -12,9 +12,12 @@ async function fetchAPI(endpoint, options = {}) {
 
     // Set header default
     const headers = {
-        'Content-Type': 'application/json',
         ...options.headers
     };
+
+    if (!(options.body instanceof FormData)) {
+        headers['Content-Type'] = 'application/json';
+    }
 
     // Tambahkan token JWT jika tersedia
     if (token) {
