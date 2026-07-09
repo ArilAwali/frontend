@@ -264,29 +264,14 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
 
     <aside class="sidebar"></aside>
 
     <main class="main-wrapper">
-        <header class="topbar">
-            <div class="topbar-title">Portal Mahasiswa</div>
-            <div class="topbar-right">
-                <div class="topbar-icons">
-                    <i class="fa-regular fa-bell"><span class="badge-dot"></span></i>
-                    <i class="fa-regular fa-envelope"></i>
-                </div>
-                <div class="user-profile">
-                    <div class="avatar" id="profileAvatar">-</div>
-                    <div class="user-info">
-                        <span class="user-name" id="profileName">-</span>
-                        <span class="user-role">Mahasiswa</span>
-                    </div>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: #6b7280;"></i>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div class="content">
             <div class="page-header">
@@ -361,6 +346,7 @@
     </main>
 
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         const semesterActive = 1;
 
@@ -370,15 +356,7 @@
                 const statusRes = await fetchAPI('/portal/status');
                 if (statusRes.success) {
                     const user = statusRes.data;
-                    document.getElementById('profileName').textContent = user.nama_lengkap;
-                    
-                    const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                    document.getElementById('profileAvatar').textContent = initials;
-
-                    const roleEl = document.querySelector('.user-info .user-role');
-                    if (roleEl) {
-                        roleEl.textContent = user.nim ? `MHS - NIM: ${user.nim}` : 'PENDAFTAR';
-                    }
+                    // Profil atas sudah di-handle oleh header.js secara terpusat
                 }
 
                 // 2. Load Academic Dashboard Data (for IPK)

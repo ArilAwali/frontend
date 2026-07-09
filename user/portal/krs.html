@@ -409,27 +409,14 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
 
     <aside class="sidebar"></aside>
 
     <main class="main-wrapper">
-        <header class="topbar">
-            <div class="topbar-icons">
-                <i class="far fa-bell"></i>
-                <div class="notification-dot"></div>
-                <i class="far fa-envelope"></i>
-            </div>
-            <div class="user-profile">
-                <div class="user-info-top">
-                    <h4 id="profileName">-</h4>
-                    <span>Mahasiswa</span>
-                </div>
-                <div class="avatar-small" id="profileAvatar">-</div>
-                <i class="fas fa-chevron-down" style="font-size: 10px; color: #94a3b8; cursor: pointer;"></i>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div class="content">
             <div class="page-header">
@@ -518,6 +505,7 @@
     </main>
 
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         let availableClasses = [];
         let selectedClasses = [];
@@ -530,15 +518,7 @@
                 const statusRes = await fetchAPI('/portal/status');
                 if (statusRes.success) {
                     const user = statusRes.data;
-                    document.getElementById('profileName').textContent = user.nama_lengkap;
-                    
-                    const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                    document.getElementById('profileAvatar').textContent = initials;
-                    
-                    const roleEl = document.querySelector('.user-info-top span');
-                    if (roleEl) {
-                        roleEl.textContent = user.nim ? `MHS - NIM: ${user.nim}` : 'PENDAFTAR';
-                    }
+                    // Profil atas sudah di-handle oleh header.js secara terpusat
 
                     const biodataRes = await fetchAPI('/biodata').catch(() => null);
                     let prodiNama = 'Teknik Informatika (S1)';

@@ -393,26 +393,14 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
 
     <aside class="sidebar"></aside>
 
     <main class="main-wrapper">
-        <header class="topbar">
-            <div class="topbar-icons">
-                <i class="far fa-bell"></i>
-                <div class="notification-dot"></div>
-                <i class="far fa-envelope"></i>
-            </div>
-            <div class="user-profile">
-                <div class="avatar-small" id="topAvatar">-</div>
-                <div class="user-info-top">
-                    <h4><span id="topName">-</span> <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 4px; color: #94a3b8;"></i></h4>
-                    <span>Mahasiswa</span>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div class="content">
             <div class="page-header">
@@ -525,6 +513,7 @@
     </main>
 
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         async function loadDashboard() {
             try {
@@ -532,18 +521,12 @@
                 const statusRes = await fetchAPI('/portal/status');
                 if (statusRes.success) {
                     const user = statusRes.data;
-                    document.getElementById('topName').textContent = user.nama_lengkap;
                     document.getElementById('studentName').textContent = user.nama_lengkap;
                     document.getElementById('studentNim').textContent = user.nim ? `NIM: ${user.nim}` : 'NIM: -';
                     
                     const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                    document.getElementById('topAvatar').textContent = initials;
                     document.getElementById('profileAvatar').textContent = initials;
-
-                    const roleEl = document.querySelector('.user-info-top span');
-                    if (roleEl) {
-                        roleEl.textContent = user.nim ? `MHS - NIM: ${user.nim}` : 'PENDAFTAR';
-                    }
+                    // Topbar profil ditangani secara terpusat oleh header.js
 
                     // Load Prodi
                     const biodataRes = await fetchAPI('/biodata').catch(() => null);

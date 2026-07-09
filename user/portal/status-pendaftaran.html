@@ -10,7 +10,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/sidebar.css">
-    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
     <style>
         /* Shared Styles (Sama dengan sebelumnya) */
         * {
@@ -411,20 +411,7 @@
     <aside class="sidebar"></aside>
 
     <main class="main-content">
-        <header class="topbar">
-            <div class="topbar-icons">
-                <i class="far fa-bell"></i>
-                <i class="far fa-envelope"></i>
-            </div>
-            <div class="profile">
-                <div class="profile-avatar">MD</div>
-                <div class="profile-info">
-                    <span class="name">Muhammad Dhafin</span>
-                    <span class="role">Mahasiswa</span>
-                </div>
-                <i class="fas fa-chevron-down" style="font-size: 12px; color: #777;"></i>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div class="page-header">
             <h1 id="user_greeting">Halo, Calon Mahasiswa</h1>
@@ -564,6 +551,7 @@
         </footer>
     </main>
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         async function loadStatusDetails() {
             try {

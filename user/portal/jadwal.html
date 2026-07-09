@@ -51,29 +51,14 @@
         .footer-links a { color: #6B7280; text-decoration: none; }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
 
     <aside class="sidebar"></aside>
 
     <main class="main-content">
-        <header class="topbar">
-            <div class="topbar-title">Portal Mahasiswa</div>
-            <div class="topbar-right">
-                <div class="topbar-icons">
-                    <i class="far fa-bell"></i>
-                    <i class="far fa-envelope"></i>
-                </div>
-                <div class="profile">
-                    <div class="profile-avatar" id="profileAvatar">-</div>
-                    <div class="profile-info">
-                        <span class="name" id="profileName">-</span>
-                        <span class="role">Mahasiswa</span>
-                    </div>
-                    <i class="fas fa-chevron-down" style="font-size: 12px; color: #777;"></i>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div class="page-header">
             <div class="page-title">
@@ -120,6 +105,7 @@
         </footer>
     </main>
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         const daysMap = {
             'senin': 1,
@@ -151,15 +137,7 @@
                 const statusRes = await fetchAPI('/portal/status');
                 if (statusRes.success) {
                     const user = statusRes.data;
-                    document.getElementById('profileName').textContent = user.nama_lengkap;
-                    
-                    const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                    document.getElementById('profileAvatar').textContent = initials;
-                    
-                    const roleEl = document.querySelector('.profile-info .role');
-                    if (roleEl) {
-                        roleEl.textContent = user.nim ? `MHS - NIM: ${user.nim}` : 'PENDAFTAR';
-                    }
+                    // Profil atas sudah di-handle oleh header.js secara terpusat
                 }
 
                 // Hapus warning penolakan/belum disetujui jika ada sebelumnya

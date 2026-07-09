@@ -10,6 +10,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
     <style>
         * {
             margin: 0;
@@ -749,31 +750,7 @@
     <aside class="sidebar"></aside>
 
     <main class="main-content">
-        <!-- Topbar -->
-        <header class="topbar">
-            <div class="breadcrumb-text">
-                Dashboard / Registrasi Ulang
-            </div>
-            <div class="topbar-right">
-                <div class="topbar-icons">
-                    <div class="icon-wrapper">
-                        <i class="far fa-bell"></i>
-                        <span class="notification-dot"></span>
-                    </div>
-                    <div class="icon-wrapper">
-                        <i class="far fa-envelope"></i>
-                    </div>
-                </div>
-                <div class="profile">
-                    <div class="profile-info">
-                        <span class="name" id="profileName">Muhammad Dhafin</span>
-                        <span class="role">PENDAFTAR</span>
-                    </div>
-                    <div class="profile-avatar" id="profileAvatar">MD</div>
-                    <i class="fas fa-chevron-down" style="font-size: 11px; color: #9CA3AF;"></i>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <!-- Page Header Row -->
         <div class="page-header-row">
@@ -908,6 +885,7 @@
     </div>
 
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         let isLunasState = false;
  
@@ -925,16 +903,7 @@
                 if (statusRes.success) {
                     const user = statusRes.data;
  
-                    // 1. Tampilkan nama user secara dinamis
-                    document.getElementById('profileName').textContent = user.nama_lengkap;
-                    // Initials for avatar
-                    const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                    document.getElementById('profileAvatar').textContent = initials;
-                    
-                    const roleEl = document.querySelector('.profile-info .role');
-                    if (roleEl) {
-                        roleEl.textContent = user.nim ? `MHS - NIM: ${user.nim}` : 'PENDAFTAR';
-                    }
+                    // Profil atas sudah di-handle oleh header.js secara terpusat
  
                     // 2. Cek keuangan (UKT Semester 1)
                     const uktRecord = keuanganRes.data ? keuanganRes.data.find(k => k.semester === 1) : null;
