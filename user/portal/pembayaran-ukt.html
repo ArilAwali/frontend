@@ -589,6 +589,7 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 
 <body>
@@ -598,32 +599,14 @@
 
     <main class="main-content">
         <!-- Topbar -->
-        <header class="topbar">
-            <div class="breadcrumb-text">
-                <a href="registrasi-ulang.html">Registrasi Ulang</a>
-                <i class="fas fa-chevron-right" style="font-size: 10px; color: #9CA3AF;"></i>
-                <span style="color: #2563EB; font-weight: 600;">Pembayaran & Upload Pembayaran</span>
-            </div>
-            <div class="topbar-right">
-                <div class="topbar-icons">
-                    <div class="icon-wrapper">
-                        <i class="far fa-bell"></i>
-                        <span class="notification-dot"></span>
-                    </div>
-                    <div class="icon-wrapper">
-                        <i class="far fa-envelope"></i>
-                    </div>
-                </div>
-                <div class="profile">
-                    <div class="profile-info">
-                        <span class="name" id="topbarName">Muhammad Dhafin</span>
-                        <span class="role" id="topbarRole">Calon Mahasiswa</span>
-                    </div>
-                    <div class="profile-avatar" id="topbarAvatar">MD</div>
-                    <i class="fas fa-chevron-down" style="font-size: 11px; color: #9CA3AF;"></i>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-text" style="margin: 20px; font-size: 13px;">
+            <a href="registrasi-ulang.html" style="color: var(--text-secondary); text-decoration: none;">Registrasi Ulang</a>
+            <i class="fas fa-chevron-right" style="font-size: 10px; color: #9CA3AF; margin: 0 8px;"></i>
+            <span style="color: var(--green-primary); font-weight: 600;">Pembayaran & Upload Pembayaran</span>
+        </div>
 
         <!-- Page Header Row -->
         <div class="page-header-row">
@@ -789,6 +772,7 @@
     </div>
 
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         let currentUser = null;
         let currentNoPendaftaran = '';
@@ -832,13 +816,9 @@
                 if (statusRes.success) {
                     currentUser = statusRes.data;
 
-                    // 1. Tampilkan info profil di topbar
-                    document.getElementById('topbarName').textContent = currentUser.nama_lengkap;
+                    // 1. Tampilkan info profil di tabel detail
                     document.getElementById('namaMhs').textContent = currentUser.nama_lengkap;
-                    
-                    const initials = currentUser.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                    document.getElementById('topbarAvatar').textContent = initials;
-                    document.getElementById('topbarRole').textContent = currentUser.nim ? `MHS - NIM: ${currentUser.nim}` : 'Calon Mahasiswa';
+                    // Topbar profil ditangani secara terpusat oleh header.js
 
                     // 2. Tampilkan Nomor Pendaftaran (misal: UC2026 + 5 digit terakhir NIK)
                     const regYear = currentUser.created_at ? new Date(currentUser.created_at).getFullYear() : '2026';

@@ -498,6 +498,7 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
 
@@ -506,24 +507,7 @@
 
     <div class="main-wrapper">
         <!-- Topbar -->
-        <header class="topbar">
-            <div class="topbar-icons">
-                <div class="icon-badge">
-                    <i class="far fa-bell"></i>
-                    <div class="badge-dot">1</div>
-                </div>
-                <div class="icon-badge">
-                    <i class="far fa-envelope"></i>
-                </div>
-            </div>
-            <div class="user-profile">
-                <div class="user-avatar">MD</div>
-                <div class="user-info">
-                    <div class="user-name">Muhammad Dhafin <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i></div>
-                    <div class="user-role">Mahasiswa</div>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <!-- Content Body -->
         <main class="content-body">
@@ -659,6 +643,7 @@
 
     <!-- Reusable Sidebar JS Component -->
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
     <script>
         let allAnnouncements = [];
         let activeCategory = 'Semua';
@@ -670,21 +655,7 @@
                 if (statusRes.success) {
                     const user = statusRes.data;
                     
-                    const nameEl = document.querySelector('.user-profile .user-name');
-                    if (nameEl) {
-                        nameEl.innerHTML = `${user.nama_lengkap} <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>`;
-                    }
-
-                    const avatarEl = document.querySelector('.user-profile .user-avatar');
-                    if (avatarEl) {
-                        const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                        avatarEl.textContent = initials;
-                    }
-
-                    const roleEl = document.querySelector('.user-profile .user-role');
-                    if (roleEl) {
-                        roleEl.textContent = user.nim ? `MHS - NIM: ${user.nim}` : 'PENDAFTAR';
-                    }
+                    // Profil atas sudah di-handle oleh header.js secara terpusat
                 }
 
                 // 2. Fetch Announcements

@@ -210,22 +210,13 @@
         .btn-confirm:hover { background-color: #7aa5ef; }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
     <nav class="sidebar"></nav>
 
     <main class="main-content">
-        <header class="topbar">
-            <div id="page-title" class="page-title">Keuangan</div>
-            <div class="topbar-actions">
-                <i class="fa-regular fa-bell" onclick="alert('Tidak ada notifikasi baru.')"></i>
-                <i class="fa-regular fa-envelope" onclick="alert('Kotak pesan kosong.')"></i>
-                <div class="user-profile-header" style="display: flex; align-items: center; gap: 10px;">
-                    <div class="user-avatar" id="headerAvatar" style="width: 32px; height: 32px; border-radius: 50%; background: #005640; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">U</div>
-                    <span id="headerName" style="font-size: 13px; font-weight: 600; color: var(--text-dark);">Nama Mahasiswa</span>
-                </div>
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div id="view-keuangan" class="view-section active">
             <div class="keuangan-container">
@@ -352,16 +343,7 @@
                 if (statusRes.success) {
                     const user = statusRes.data;
                     
-                    const nameEl = document.getElementById('headerName');
-                    if (nameEl) {
-                        nameEl.textContent = user.nama_lengkap;
-                    }
-
-                    const avatarEl = document.getElementById('headerAvatar');
-                    if (avatarEl) {
-                        const initials = user.nama_lengkap.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                        avatarEl.textContent = initials;
-                    }
+                    // Profil atas sudah di-handle oleh header.js secara terpusat
                 }
 
                 // 2. Load Keuangan Data
@@ -544,5 +526,6 @@
         window.addEventListener('DOMContentLoaded', initPage);
     </script>
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
 </body>
 </html>

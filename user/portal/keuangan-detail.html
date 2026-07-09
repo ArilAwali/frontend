@@ -147,20 +147,14 @@
         .footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text-muted); margin-top: auto; }
     </style>
     <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/header.css">
 </head>
 <body>
 
     <nav class="sidebar"></nav>
 
     <main class="main-content">
-        <header class="topbar">
-            <div id="page-title" class="page-title"></div>
-            <div class="topbar-actions">
-                <i class="fa-regular fa-bell" title="Notifikasi" onclick="interactiveAlert('Anda memiliki 3 notifikasi baru.')"></i>
-                <i class="fa-regular fa-envelope" title="Pesan" onclick="interactiveAlert('Membuka kotak pesan...')"></i>
-                <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="user-avatar" title="Profil Pengguna" onclick="interactiveAlert('Membuka pengaturan profil pengguna.')">
-            </div>
-        </header>
+        <header class="topbar-shared"></header>
 
         <div id="view-forum" class="view-section">
             <div class="forum-container">
@@ -376,5 +370,6 @@
     </script>
 
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/header.js"></script>
 </body>
 </html>
